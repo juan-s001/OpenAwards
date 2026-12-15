@@ -8,7 +8,7 @@ export default function ProvidersView() {
   const [providers, setProviders] = useState<ProviderConfig[]>([]);
   const [envStatus, setEnvStatus] = useState({
     liveFetchEnabled: true,
-    hasSeatsAeroKey: false,
+    hasPartnerApiKey: false,
     hasDefaultWebhook: false,
   });
   const [editingUrls, setEditingUrls] = useState<Record<string, string>>({});
@@ -156,9 +156,9 @@ export default function ProvidersView() {
               </strong>
             </span>
             <span className="rounded-full border border-slate-700 bg-slate-950 px-3 py-1 text-slate-300">
-              SEATS_AERO_API_KEY:{" "}
-              <strong className={envStatus.hasSeatsAeroKey ? "text-emerald-400" : "text-slate-500"}>
-                {envStatus.hasSeatsAeroKey ? "Configured" : "Not set"}
+              PARTNER_AWARDS_API_KEY:{" "}
+              <strong className={envStatus.hasPartnerApiKey ? "text-emerald-400" : "text-slate-500"}>
+                {envStatus.hasPartnerApiKey ? "Configured" : "Not set"}
               </strong>
             </span>
           </div>
@@ -191,7 +191,7 @@ export default function ProvidersView() {
                   </button>
                 </div>
 
-                {(p.mode === "custom_webhook" || p.mode === "public_api") && (
+                {(p.mode === "custom_webhook" || p.mode === "public_api" || p.mode === "partner_api") && (
                   <div className="mt-3 flex gap-2">
                     <input
                       value={editingUrls[p.id] ?? ""}

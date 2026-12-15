@@ -9,7 +9,7 @@ export async function GET() {
       providers: listProviderConfigs(),
       envStatus: {
         liveFetchEnabled: process.env.AEROLOCAL_ENABLE_LIVE_FETCH !== "false",
-        hasSeatsAeroKey: Boolean(process.env.SEATS_AERO_API_KEY),
+        hasPartnerApiKey: Boolean(process.env.PARTNER_AWARDS_API_KEY),
         hasDefaultWebhook: Boolean(process.env.ALERT_WEBHOOK_URL),
       },
     });

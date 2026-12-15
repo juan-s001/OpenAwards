@@ -99,7 +99,7 @@ export default function HomePage() {
                 </span>
               </div>
               <p className="text-[11px] text-slate-400">
-                Local Award Flight Engine (Seats.aero + Roame style)
+                Self-Hosted Award Flight Search Engine
               </p>
             </div>
           </div>

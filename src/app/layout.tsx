@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "OpenAwards — Free Self-Hosted Award Flight Search Engine",
   description:
-    "Local, open-source award flight search engine inspired by Seats.aero and Roame.travel. Backed by SQLite with pluggable adapters, transfer calculator, and local alerts.",
+    "Free, self-hosted open-source award flight search engine backed by SQLite with pluggable adapters, credit card transfer optimization, and local alerts.",
 };
 
 export default function RootLayout({

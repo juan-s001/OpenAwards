@@ -2,7 +2,7 @@
   "name": "openawards",
   "version": "1.0.0",
   "private": true,
-  "description": "Free, self-hosted local award flight search engine inspired by Seats.aero and Roame.travel",
+  "description": "Free, self-hosted local award flight search engine with SQLite caching, transfer optimization, and alerts",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",

@@ -368,7 +368,7 @@ export default function ExploreView({ onSelectAward, onStatsUpdate }: Props) {
         </div>
       </div>
 
-      {/* Seats.aero-style Instant Table */}
+      {/* Instant Explore Table */}
       <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">

@@ -120,7 +120,7 @@ export default function LiveSearchView({ onSelectAward }: Props) {
 
   return (
     <div className="space-y-5">
-      {/* Roame-style Search Box */}
+      {/* Live Route Search Box */}
       <form
         onSubmit={runSearch}
         className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 shadow-xl"
@@ -340,7 +340,7 @@ export default function LiveSearchView({ onSelectAward }: Props) {
         </div>
       )}
 
-      {/* Roame-style Flight Cards */}
+      {/* Live Flight Cards */}
       {hasSearched && displayedResults.length === 0 ? (
         <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-10 text-center text-sm text-slate-400">
           No flights found for {origin} → {destination} in that window. Try enabling award-chart estimates or widening the date range.

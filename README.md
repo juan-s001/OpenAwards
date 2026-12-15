@@ -1,18 +1,18 @@
 # OpenAwards — Free, Self-Hosted Award Flight Search Engine
 
-OpenAwards is a free, locally hosted award flight search engine inspired by **Seats.aero** and **Roame.travel**. It runs on your own machine with a single command (`npm run dev`), stores cached award availability, alerts, transfer bonuses, and points wallet balances in a local SQLite database (`./data/openawards.db`), and supports pluggable airline data providers — including an optional **Local Playwright Sidecar** for on-demand live browser searches.
+OpenAwards is a free, locally hosted open-source award flight search engine. It runs on your own machine with a single command (`npm run dev`), stores cached award availability, alerts, transfer bonuses, and points wallet balances in a local SQLite database (`./data/openawards.db`), and supports pluggable airline data providers — including an optional **Local Playwright Sidecar** for on-demand live browser searches.
 
 ## Features
 
-- **Seats.aero-style Explore**: Instant SQLite-powered filtering by origin/destination airports or regions, cabin class, loyalty program, transferable credit card currency, max points, nonstop-only, and *"Bookable with my balances"*, plus sweet-spot presets and CPP sorting.
-- **Roame-style Live Search**: Search any origin/destination pair across a flexible date range with a cheapest-by-date calendar strip, transparent per-provider status pills (`live`, `cached`, `estimated`), and automatic SQLite caching.
+- **Instant Explore Table**: SQLite-powered filtering by origin/destination airports or regions, cabin class, loyalty program, transferable credit card currency, max points, nonstop-only, and *"Bookable with my balances"*, plus sweet-spot presets and CPP sorting.
+- **Live Route Search**: Search any origin/destination pair across a flexible date range with a cheapest-by-date calendar strip, transparent per-provider status pills (`live`, `cached`, `estimated`), and automatic SQLite caching.
 - **Credit Card Transfer & CPP Calculator**: Track your Chase UR, Amex MR, Capital One, Citi TYP, Bilt, and Wells Fargo balances, configure active transfer bonuses (e.g. Amex → Virgin Atlantic +30%), and automatically calculate effective card points and cents-per-point (CPP) value across the entire app.
 - **Local Availability Alerts**: Create route/cabin/max-points watchlists with one-click or 5-minute auto-polling and optional Discord, Slack, or custom JSON webhook notifications.
 - **Pluggable Data Providers & JSON Import**:
   - **Local Playwright Sidecar (Optional)**: Self-hosted local browser service (`sidecar/`) that runs on-demand live searches against Air Canada Aeroplan, United MileagePlus, and Virgin Atlantic and streams results into SQLite.
   - **Virgin Atlantic Public Checker**: Queries Virgin Atlantic's public reward seat endpoint on demand (gracefully falls back if rate-limited or unsupported on a route).
   - **Local Award Chart Engine**: Zero-key offline engine using great-circle distance and published partner award charts to estimate points pricing for any route (clearly labeled `estimated`).
-  - **Seats.aero Partner API (BYOK)**: Optional adapter if you set `SEATS_AERO_API_KEY`.
+  - **External Partner Award API (BYOK)**: Optional adapter if you configure a compatible endpoint URL and `PARTNER_AWARDS_API_KEY`.
   - **Direct JSON Import**: Push scraped or custom award JSON directly via `POST /api/import` or the **Providers** tab.
 
 ---
@@ -70,7 +70,7 @@ npm run sidecar:headed
 | --- | --- | --- |
 | `OPENAWARDS_DB_PATH` | `./data/openawards.db` | Custom path for the local SQLite database |
 | `AEROLOCAL_ENABLE_LIVE_FETCH` | `true` | Set to `false` for strictly offline/cached operation |
-| `SEATS_AERO_API_KEY` | *(unset)* | Optional Bring-Your-Own-Key for Seats.aero Partner API |
+| `PARTNER_AWARDS_API_KEY` | *(unset)* | Optional Bring-Your-Own-Key for a compatible external Partner Award API |
 | `ALERT_WEBHOOK_URL` | *(unset)* | Default Discord/Slack/JSON webhook URL for alerts |
 
 ### Playwright Sidecar (`sidecar/`)
@@ -105,3 +105,15 @@ curl -X POST http://localhost:3000/api/import \
     "aircraft": "Boeing 777-300ER (The Room)"
   }]'
 ```
+
+---
+
+## Hosting & Security Note
+
+OpenAwards is designed for **personal, localhost-only use** (`127.0.0.1`). `package.json` currently targets `next@13.5.6` for Node 18.16 compatibility; if you ever expose an instance beyond `localhost`, upgrade to **Node 20+** and the **latest patched Next.js release** and place it behind authentication.
+
+## Disclaimer & License
+
+OpenAwards is an independent open-source project and is not affiliated with, endorsed by, or sponsored by any airline, loyalty program, or credit card issuer. Award pricing, taxes, and availability change frequently — always verify live seats directly on the airline's website before transferring credit card points. Users are responsible for complying with the Terms of Service of any third-party websites or APIs they query.
+
+Licensed under the [MIT License](./LICENSE).

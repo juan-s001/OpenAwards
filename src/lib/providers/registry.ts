@@ -8,14 +8,14 @@ import {
 import { AwardAvailability, LiveSearchParams } from "../types";
 import { awardChartAdapter } from "./award-chart";
 import { customWebhookAdapter } from "./custom-webhook";
-import { seatsAeroByokAdapter } from "./seats-aero-byok";
+import { partnerApiByokAdapter } from "./partner-api-byok";
 import { AwardProviderAdapter, ProviderSearchOutput } from "./types";
 import { virginAtlanticAdapter } from "./virgin-atlantic";
 
 const ADAPTERS: Record<string, AwardProviderAdapter> = {
   virgin_atlantic_public: virginAtlanticAdapter,
   award_chart_engine: awardChartAdapter,
-  seats_aero_byok: seatsAeroByokAdapter,
+  partner_api_byok: partnerApiByokAdapter,
   custom_local_webhook: customWebhookAdapter,
 };
 

@@ -183,16 +183,16 @@ function seedIfEmpty(db: Database.Database) {
         last_message: "Always available offline",
       },
       {
-        id: "seats_aero_byok",
-        name: "Seats.aero Partner API (BYOK)",
+        id: "partner_api_byok",
+        name: "External Partner Award API (BYOK)",
         description:
-          "Optional Bring-Your-Own-Key adapter if you have a SEATS_AERO_API_KEY configured in your local environment.",
+          "Optional Bring-Your-Own-Key adapter for any compatible external partner award API via PARTNER_AWARDS_API_KEY.",
         program_id: "multi",
         mode: "partner_api",
         enabled: 0,
-        endpoint_url: "https://seats.aero/partnerapi/search",
+        endpoint_url: "",
         last_status: "idle",
-        last_message: "Set SEATS_AERO_API_KEY to enable",
+        last_message: "Set PARTNER_AWARDS_API_KEY and endpoint URL to enable",
       },
       {
         id: "custom_local_webhook",

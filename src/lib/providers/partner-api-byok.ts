@@ -3,27 +3,38 @@ import { AwardAvailability, LiveSearchParams, ProviderConfig } from "../types";
 import { AwardProviderAdapter, ProviderSearchOutput } from "./types";
 
 /**
- * Optional Bring-Your-Own-Key adapter for the official Seats.aero Partner API.
- * Only executes if enabled in Providers and SEATS_AERO_API_KEY is present in env.
+ * Optional Bring-Your-Own-Key adapter for any compatible external Partner Award API.
+ * Only executes if enabled in Providers, an endpoint_url is configured,
+ * and PARTNER_AWARDS_API_KEY is present in your local environment.
  */
-export const seatsAeroByokAdapter: AwardProviderAdapter = {
-  id: "seats_aero_byok",
+export const partnerApiByokAdapter: AwardProviderAdapter = {
+  id: "partner_api_byok",
   async search(
     params: LiveSearchParams,
     config: ProviderConfig
   ): Promise<ProviderSearchOutput> {
-    const apiKey = process.env.SEATS_AERO_API_KEY;
+    const apiKey = process.env.PARTNER_AWARDS_API_KEY;
     if (!apiKey) {
       return {
         providerId: this.id,
         providerName: config.name,
         status: "fallback",
-        message: "SEATS_AERO_API_KEY is not set in environment",
+        message: "PARTNER_AWARDS_API_KEY is not set in environment",
         results: [],
       };
     }
 
-    const url = new URL(config.endpoint_url || "https://seats.aero/partnerapi/search");
+    if (!config.endpoint_url) {
+      return {
+        providerId: this.id,
+        providerName: config.name,
+        status: "fallback",
+        message: "Configure a Partner API endpoint URL in Providers to use this adapter",
+        results: [],
+      };
+    }
+
+    const url = new URL(config.endpoint_url);
     url.searchParams.set("origin_airport", params.origin.toUpperCase());
     url.searchParams.set("destination_airport", params.destination.toUpperCase());
     url.searchParams.set("start_date", params.dateFrom);
@@ -46,7 +57,7 @@ export const seatsAeroByokAdapter: AwardProviderAdapter = {
           providerId: this.id,
           providerName: config.name,
           status: "error",
-          message: `Seats.aero Partner API returned HTTP ${res.status}`,
+          message: `Partner API returned HTTP ${res.status}`,
           results: [],
         };
       }
@@ -125,7 +136,7 @@ export const seatsAeroByokAdapter: AwardProviderAdapter = {
           if (params.cabin && params.cabin !== c.cabin) continue;
           if (params.directOnly && !c.direct) continue;
           results.push({
-            id: `sa-${prog}-${origin}-${dest}-${c.cabin}-${depDate}`,
+            id: `partner-${prog}-${origin}-${dest}-${c.cabin}-${depDate}`,
             program: prog,
             origin,
             destination: dest,
@@ -156,7 +167,7 @@ export const seatsAeroByokAdapter: AwardProviderAdapter = {
         providerId: this.id,
         providerName: config.name,
         status: "ok",
-        message: `Fetched ${results.length} live results from Seats.aero Partner API`,
+        message: `Fetched ${results.length} live results from Partner API`,
         results,
       };
     } catch (err) {
