@@ -30,9 +30,12 @@ export const customWebhookAdapter: AwardProviderAdapter = {
       url.searchParams.set("dateFrom", params.dateFrom);
       url.searchParams.set("dateTo", params.dateTo || params.dateFrom);
       if (params.cabin) url.searchParams.set("cabin", params.cabin);
+      if (params.programs && params.programs.length > 0) {
+        url.searchParams.set("programs", params.programs.join(","));
+      }
 
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 8000);
+      const timeout = setTimeout(() => controller.abort(), 45000);
       const res = await fetch(url.toString(), {
         headers: { Accept: "application/json" },
         signal: controller.signal,
@@ -86,11 +89,26 @@ export const customWebhookAdapter: AwardProviderAdapter = {
         };
       });
 
+      const reports = Array.isArray(data?.reports) ? data.reports : [];
+      const reportSummary =
+        reports.length > 0
+          ? reports
+              .map(
+                (rep: Record<string, unknown>) =>
+                  `${rep.program}(${rep.date}): ${rep.status}${rep.count ? ` [${rep.count}]` : ""}`
+              )
+              .join(" · ")
+          : `Ingested ${results.length} live flights from sidecar`;
+
+      const anyBlocked = reports.some(
+        (rep: Record<string, unknown>) => rep.status === "blocked_by_bot_check"
+      );
+
       return {
         providerId: this.id,
         providerName: config.name,
-        status: "ok",
-        message: `Ingested ${results.length} live flights from custom sidecar`,
+        status: results.length > 0 ? "ok" : anyBlocked ? "fallback" : "ok",
+        message: reportSummary,
         results,
       };
     } catch (err) {

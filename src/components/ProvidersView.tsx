@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Plug, Upload, CheckCircle2, AlertTriangle, Clock, Save } from "lucide-react";
+import { Plug, Upload, CheckCircle2, AlertTriangle, Clock, Save, Activity } from "lucide-react";
 import { ProviderConfig } from "@/lib/types";
 
 export default function ProvidersView() {
@@ -12,6 +12,11 @@ export default function ProvidersView() {
     hasDefaultWebhook: false,
   });
   const [editingUrls, setEditingUrls] = useState<Record<string, string>>({});
+  const [sidecarHealth, setSidecarHealth] = useState<{
+    checked: boolean;
+    reachable: boolean;
+    detail: string;
+  }>({ checked: false, reachable: false, detail: "" });
   const [jsonInput, setJsonInput] = useState(
     JSON.stringify(
       [
@@ -75,6 +80,38 @@ export default function ProvidersView() {
     if (res.ok) {
       const data = await res.json();
       setProviders(data.providers || []);
+    }
+  };
+
+  const checkSidecarHealth = async (url: string) => {
+    setSidecarHealth({ checked: true, reachable: false, detail: "Checking..." });
+    try {
+      const res = await fetch(
+        `/api/providers/sidecar-health?url=${encodeURIComponent(url || "http://localhost:8080/search")}`
+      );
+      const data = await res.json();
+      if (data.reachable) {
+        const adapters = Array.isArray(data.health?.adapters)
+          ? data.health.adapters.join(", ")
+          : "ready";
+        setSidecarHealth({
+          checked: true,
+          reachable: true,
+          detail: `Connected (${data.health?.headless ? "headless" : "headed"} · adapters: ${adapters})`,
+        });
+      } else {
+        setSidecarHealth({
+          checked: true,
+          reachable: false,
+          detail: data.error || "Not reachable",
+        });
+      }
+    } catch {
+      setSidecarHealth({
+        checked: true,
+        reachable: false,
+        detail: "Failed to reach sidecar health endpoint",
+      });
     }
   };
 
@@ -171,6 +208,27 @@ export default function ProvidersView() {
                       <Save className="h-3.5 w-3.5" />
                       Save
                     </button>
+                    {p.mode === "custom_webhook" && (
+                      <button
+                        onClick={() => checkSidecarHealth(editingUrls[p.id] || p.endpoint_url)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-1.5 text-xs text-sky-300 hover:bg-sky-500/20"
+                      >
+                        <Activity className="h-3.5 w-3.5" />
+                        Check Sidecar
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {p.mode === "custom_webhook" && sidecarHealth.checked && (
+                  <div
+                    className={`mt-2 rounded-lg border px-2.5 py-1.5 text-[11px] ${
+                      sidecarHealth.reachable
+                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                        : "border-amber-500/30 bg-amber-500/10 text-amber-300"
+                    }`}
+                  >
+                    {sidecarHealth.detail}
                   </div>
                 )}
 

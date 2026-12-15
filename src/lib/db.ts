@@ -196,15 +196,15 @@ function seedIfEmpty(db: Database.Database) {
       },
       {
         id: "custom_local_webhook",
-        name: "Custom Local Scraper / Sidecar Webhook",
+        name: "Local Playwright Sidecar / Custom Webhook",
         description:
-          "Point OpenAwards at any local HTTP script (e.g., http://localhost:8080/search) returning AwardAvailability JSON.",
+          "Optional local Playwright browser sidecar (`npm run sidecar` on http://localhost:8080/search) or any custom local scraper returning AwardAvailability JSON.",
         program_id: "multi",
         mode: "custom_webhook",
         enabled: 0,
         endpoint_url: "http://localhost:8080/search",
         last_status: "idle",
-        last_message: "Configure endpoint URL & enable",
+        last_message: "Run `npm run sidecar:install && npm run sidecar` then enable",
       },
     ];
     const tx = db.transaction(() => {

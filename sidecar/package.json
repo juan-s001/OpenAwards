@@ -1,0 +1,15 @@
+{
+  "name": "openawards-playwright-sidecar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional local Playwright browser sidecar for OpenAwards live award searches",
+  "scripts": {
+    "start": "node server.mjs",
+    "start:headed": "HEADLESS=false node server.mjs",
+    "install:browser": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}
